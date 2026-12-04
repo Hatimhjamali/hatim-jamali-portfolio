@@ -187,7 +187,8 @@ footer.foot a { color: var(--body); }
 @media (max-width: 620px) {
   body { font-size: 17px; }
   nav.top .wrap { height: auto; flex-direction: column; align-items: flex-start; gap: 0.2rem; padding-top: 0.7rem; padding-bottom: 0.5rem; }
-  nav.top ul { gap: 1.1rem; }
+  nav.top ul { gap: 0.2rem 1.1rem; flex-wrap: wrap; }
+  nav.top ul a { white-space: nowrap; }
   nav.top ul a { font-size: 0.95rem; }
   .steps { gap: 0.5rem; }
   .steps p { font-size: 0.82rem; }
