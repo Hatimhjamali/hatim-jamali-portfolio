@@ -1,84 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Call of Duty Mobile Breakdown — Hatim Jamali</title>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="style.css"/>
 <style>
 .doc-hero{padding:4rem 2.5rem 2rem;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem}
-.doc-back{font-family:'Share Tech Mono',monospace;font-size:0.81rem;color:var(--text2);text-decoration:none;letter-spacing:0.12em;display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;transition:color 0.2s}
+.doc-back{font-family:var(--f-body);font-size:0.81rem;color:var(--text2);text-decoration:none;display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;transition:color 0.2s}
 .doc-back:hover{color:var(--cyan)}
-.doc-title{font-family:'Rajdhani',sans-serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--white);letter-spacing:0.04em}
-.doc-sub{font-family:'Share Tech Mono',monospace;font-size:0.86rem;color:var(--cyan2);letter-spacing:0.15em;text-transform:uppercase;margin-top:0.4rem}
+.doc-title{font-family:var(--f-display);font-size:clamp(2rem,5vw,3.2rem);color:var(--white);}
+.doc-sub{font-family:var(--f-body);font-size:0.86rem;color:var(--cyan2);margin-top:0.4rem}
 .doc-icon{font-size:4rem;opacity:0.8}
 .meta-strip{display:flex;gap:1px;background:var(--border);border:1px solid var(--border);max-width:1200px;margin:0 auto}
 .meta-cell{flex:1;padding:1rem 1.2rem;background:var(--panel)}
-.meta-label{font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--text3);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.3rem}
-.meta-val{font-family:'Rajdhani',sans-serif;font-size:0.95rem;font-weight:600;color:var(--white);letter-spacing:0.04em}
+.meta-label{font-family:var(--f-body);font-size:0.8rem;color:var(--text3);margin-bottom:0.3rem}
+.meta-val{font-family:var(--f-display);font-size:0.95rem;color:var(--white);}
 .doc-layout{display:grid;grid-template-columns:1fr 300px;gap:2rem;align-items:start;margin-top:1rem}
 .doc-main{display:flex;flex-direction:column;gap:2rem}
 .doc-sidebar{display:flex;flex-direction:column;gap:1.2rem;position:sticky;top:80px}
 .doc-block{background:var(--panel);border:1px solid var(--border);overflow:hidden}
 .block-header{padding:0.9rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.8rem;background:var(--panel2)}
 .block-icon{font-size:1rem}
-.block-title{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;color:var(--white);letter-spacing:0.08em}
+.block-title{font-family:var(--f-display);font-size:1rem;color:var(--white);}
 .block-body{padding:1.4rem}
 .block-body p{font-size:0.88rem;line-height:1.8;color:var(--text2);margin-bottom:0.8rem}
 .block-body p:last-child{margin-bottom:0}
 .block-body strong{color:var(--text)}
 .loop-visual{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;padding:1rem 1.4rem;background:var(--bg2);border-top:1px solid var(--border)}
-.loop-node{padding:0.4rem 0.8rem;border:1px solid var(--border2);background:var(--panel);font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--text2);letter-spacing:0.08em}
-.loop-node.highlight{border-color:var(--cyan);color:var(--cyan);background:rgba(0,200,255,0.06)}
+.loop-node{padding:0.4rem 0.8rem;border:1px solid var(--border2);background:var(--panel);font-family:var(--f-body);font-size:0.8rem;color:var(--text2);}
+.loop-node.highlight{border-color:var(--cyan);color:var(--cyan);background:rgba(47,107,79,0.06)}
 .loop-arr{color:var(--cyan2);font-size:0.86rem}
 .insight-list{display:flex;flex-direction:column;gap:0.8rem}
-.insight-entry{padding:0.9rem 1rem;border:1px solid var(--border);background:var(--bg2);border-left:3px solid var(--cyan2);display:flex;gap:0.8rem;align-items:flex-start}
+.insight-entry{padding:0.9rem 1rem;border:1px solid var(--border);background:var(--bg2);display:flex;gap:0.8rem;align-items:flex-start}
 .insight-entry.gold{border-left-color:var(--gold)}
 .insight-entry.green{border-left-color:var(--green)}
-.insight-num{font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--cyan2);flex-shrink:0;margin-top:0.15rem}
+.insight-num{font-family:var(--f-body);font-size:0.8rem;color:var(--cyan2);flex-shrink:0;margin-top:0.15rem}
 .insight-text{font-size:0.85rem;line-height:1.65;color:var(--text2)}
 .insight-text strong{color:var(--text)}
 .psych-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.5rem}
 .psych-card{padding:0.8rem 1rem;border:1px solid var(--border);background:var(--bg2)}
-.psych-title{font-family:'Rajdhani',sans-serif;font-size:0.85rem;font-weight:700;color:var(--cyan);letter-spacing:0.05em;margin-bottom:0.3rem}
+.psych-title{font-family:var(--f-display);font-size:0.85rem;color:var(--cyan);margin-bottom:0.3rem}
 .psych-desc{font-size:0.91rem;line-height:1.5;color:var(--text2)}
 .sidebar-card{background:var(--panel);border:1px solid var(--border)}
-.sidebar-header{padding:0.7rem 1rem;border-bottom:1px solid var(--border);background:var(--panel2);font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--cyan);letter-spacing:0.15em;text-transform:uppercase}
+.sidebar-header{padding:0.7rem 1rem;border-bottom:1px solid var(--border);background:var(--panel2);font-family:var(--f-body);font-size:0.8rem;color:var(--cyan);}
 .sidebar-body{padding:1rem;display:flex;flex-direction:column;gap:0.6rem}
 .sidebar-item{font-size:0.8rem;color:var(--text2);line-height:1.5;padding:0.4rem 0;border-bottom:1px solid var(--border);display:flex;gap:0.5rem}
 .sidebar-item:last-child{border-bottom:none;padding-bottom:0}
-.sidebar-item::before{content:'▸';color:var(--cyan2);flex-shrink:0}
+.sidebar-item::before{content:'';color:var(--cyan2);flex-shrink:0}
 .rating-row{display:flex;justify-content:space-between;align-items:center;padding:0.4rem 0}
-.rating-label{font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--text3);letter-spacing:0.1em}
+.rating-label{font-family:var(--f-body);font-size:0.8rem;color:var(--text3);}
 .rating-dots{display:flex;gap:3px}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--border2)}
-.dot.lit{background:var(--cyan);box-shadow:0 0 4px var(--cyan)}
-.dot.green{background:var(--green);box-shadow:0 0 4px var(--green)}
+.dot.lit{background:var(--cyan);}
+.dot.green{background:var(--green);}
 @media(max-width:900px){.doc-layout{grid-template-columns:1fr}.doc-sidebar{position:static}}
 @media(max-width:720px){.doc-hero{padding:2.5rem 1.5rem 1.5rem}.meta-strip{flex-wrap:wrap}.meta-cell{flex:1 1 40%}}
 </style>
 </head>
 <body>
-<div class="crt-overlay"></div>
-<nav>
-  <a class="nav-logo" href="index.html">H<span>H</span>J</a>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="breakdowns.html">Breakdowns</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="art.html">3D Art</a></li>
-    <li><a href="index.html#experience">Experience</a></li>
-  </ul>
-  <div class="nav-status">Open To Work</div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Hatim Jamali</a>
+    <ul>
+      <li><a href="projects.html">Work</a></li>
+      <li><a href="breakdowns.html">Breakdowns</a></li>
+      <li><a href="art.html">3D art</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
 <div class="doc-hero">
   <div>
-    <a href="breakdowns.html" class="doc-back">← BACK TO BREAKDOWNS</a>
-    <div class="doc-title">CALL OF DUTY: MOBILE</div>
+    <a href="breakdowns.html" class="doc-back">Back to breakdowns</a>
+    <div class="doc-title">Call of Duty: Mobile</div>
     <div class="doc-sub">Monetization & Player Psychology Analysis</div>
   </div>
-  <div class="doc-icon">🎯</div>
+  <div class="doc-icon"></div>
 </div>
 
 <div class="meta-strip">
@@ -95,22 +97,22 @@
     <div class="doc-main">
 
       <div class="doc-block reveal">
-        <div class="block-header"><span class="block-icon">📋</span><span class="block-title">GAME OVERVIEW</span></div>
+        <div class="block-header"><span class="block-title">Game overview</span></div>
         <div class="block-body">
           <p>Call of Duty: Mobile is a <strong>real-time multiplayer first-person shooter</strong> developed by TiMi Studios and published by Activision. Released globally in October 2019, it represents the mobile adaptation of the long-running Call of Duty franchise, which had previously been available exclusively on PC and console platforms.</p>
           <p>Unlike strategy games such as Clash of Clans or Whiteout Survival, CoD: Mobile does <strong>not restrict gameplay progression behind timers or resource limitations</strong>. All players have equal access to core gameplay systems regardless of spending. Instead, monetisation is centred around <strong>cosmetic customisation and identity expression</strong>.</p>
         </div>
         <div class="loop-visual">
-          <span class="loop-node highlight">Enter Match</span><span class="loop-arr">→</span>
-          <span class="loop-node">Compete PvP</span><span class="loop-arr">→</span>
-          <span class="loop-node highlight">Earn XP & Rewards</span><span class="loop-arr">→</span>
-          <span class="loop-node">Unlock Cosmetics</span><span class="loop-arr">→</span>
+          <span class="loop-node highlight">Enter Match</span><span class="loop-arr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
+          <span class="loop-node">Compete PvP</span><span class="loop-arr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
+          <span class="loop-node highlight">Earn XP & Rewards</span><span class="loop-arr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
+          <span class="loop-node">Unlock Cosmetics</span><span class="loop-arr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
           <span class="loop-node highlight">Customise Loadout</span>
         </div>
       </div>
 
       <div class="doc-block reveal">
-        <div class="block-header"><span class="block-icon">🎭</span><span class="block-title">SYSTEM 1 — COSMETIC IDENTITY MONETISATION</span></div>
+        <div class="block-header"><span class="block-title">System 1: cosmetics as identity</span></div>
         <div class="block-body">
           <p>The primary monetisation model in CoD: Mobile is <strong>cosmetic monetisation</strong>. Players purchase character skins, weapon skins, animations, visual effects, and emotes. These purchases do not significantly alter gameplay performance, ensuring competitive fairness.</p>
           <p>Because the player directly controls their character in real-time multiplayer, the character becomes the player's in-game identity. This creates <strong>strong psychological attachment</strong>. Players are motivated to customise their characters to express individuality, appear visually distinct, and signal experience and status.</p>
@@ -119,7 +121,7 @@
       </div>
 
       <div class="doc-block reveal">
-        <div class="block-header"><span class="block-icon">🎫</span><span class="block-title">SYSTEM 2 — BATTLE PASS & SEASONAL REWARDS</span></div>
+        <div class="block-header"><span class="block-title">System 2: Battle Pass and seasonal rewards</span></div>
         <div class="block-body">
           <p>CoD: Mobile uses a <strong>seasonal Battle Pass system</strong>. Players earn progression by participating in matches and completing gameplay objectives. Free players receive limited rewards. Paid Battle Pass users receive exclusive cosmetic items — character skins, weapon blueprints, animations, and premium visual effects.</p>
           <p>This monetises <strong>engagement rather than progression restriction</strong>. Players who are already actively playing are more likely to purchase the Battle Pass to maximise their reward efficiency. Because rewards are exclusive and time-limited, this system also leverages <strong>Fear of Missing Out (FOMO)</strong> — players may purchase the Battle Pass to avoid losing access to limited cosmetic content permanently.</p>
@@ -127,7 +129,7 @@
       </div>
 
       <div class="doc-block reveal">
-        <div class="block-header"><span class="block-icon">🎰</span><span class="block-title">SYSTEM 3 — LUCKY DRAW & VARIABLE REWARDS</span></div>
+        <div class="block-header"><span class="block-title">System 3: Lucky Draw and variable rewards</span></div>
         <div class="block-body">
           <p>CoD: Mobile includes Lucky Draw systems where players spend premium currency for <strong>randomised cosmetic rewards</strong>. Rare rewards have lower probability, using variable reward reinforcement psychology — players continue spending in pursuit of rare cosmetic items.</p>
           <p>This system monetises <strong>rarity perception</strong>, not gameplay advantage. The cosmetic nature of rewards means this system avoids the pay-to-win criticism that would come from randomised gameplay items.</p>
@@ -135,7 +137,7 @@
       </div>
 
       <div class="doc-block reveal">
-        <div class="block-header"><span class="block-icon">🧠</span><span class="block-title">PLAYER PSYCHOLOGY ANALYSIS</span></div>
+        <div class="block-header"><span class="block-title">Player psychology</span></div>
         <div class="block-body">
           <p>CoD: Mobile monetises several key psychological drivers simultaneously:</p>
           <div class="psych-grid">
@@ -150,7 +152,7 @@
       </div>
 
       <div class="doc-block reveal">
-        <div class="block-header"><span class="block-icon">📐</span><span class="block-title">FRANCHISE TRANSITION STRATEGY</span></div>
+        <div class="block-header"><span class="block-title">Bringing a console franchise to mobile</span></div>
         <div class="block-body">
           <p>CoD: Mobile's release followed the success of PUBG Mobile, which had demonstrated the viability of competitive shooters on mobile. However, CoD: Mobile introduced <strong>fast-paced 5v5 modes</strong> — Team Deathmatch, Domination, Search and Destroy — structurally similar to the franchise's console multiplayer experience.</p>
           <p>This created shorter, repeatable gameplay sessions compared to Battle Royale formats, increasing the number of matches played per session. More matches = more cosmetic exposure = <strong>more visibility for purchased items</strong> = stronger spending incentive.</p>
@@ -159,7 +161,7 @@
       </div>
 
       <div class="doc-block reveal">
-        <div class="block-header"><span class="block-icon">💡</span><span class="block-title">KEY DESIGN INSIGHTS</span></div>
+        <div class="block-header"><span class="block-title">Key design insights</span></div>
         <div class="block-body">
           <div class="insight-list">
             <div class="insight-entry green"><span class="insight-num">01</span><span class="insight-text"><strong>Monetise identity, not performance.</strong> Removing pay-to-win mechanics builds player trust and long-term monetisation sustainability.</span></div>
@@ -199,22 +201,24 @@
       <div class="sidebar-card reveal">
         <div class="sidebar-header">Other Breakdowns</div>
         <div class="sidebar-body">
-          <a href="breakdown-whiteout.html" class="sidebar-item" style="text-decoration:none;color:var(--text2)">🏔️ Whiteout Survival</a>
-          <a href="breakdown-coc.html" class="sidebar-item" style="text-decoration:none;color:var(--text2)">⚔️ Clash of Clans</a>
-          <a href="breakdown-silk.html" class="sidebar-item" style="text-decoration:none;color:var(--gold)">★ Silk Empire GDD</a>
+          <a href="breakdown-whiteout.html" class="sidebar-item" style="text-decoration:none;color:var(--text2)"> Whiteout Survival</a>
+          <a href="breakdown-coc.html" class="sidebar-item" style="text-decoration:none;color:var(--text2)"> Clash of Clans</a>
+          <a href="breakdown-silk.html" class="sidebar-item" style="text-decoration:none;color:var(--gold)"> Silk Empire GDD</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="footer-left">©2026 HATIM JAMALI · GAME DESIGNER</div>
-  <div class="footer-links">
-    <a href="https://hatimhjamali.github.io/hatim-jamali-builds/">Other work: tools &amp; systems ↗</a>
-    <a href="https://www.linkedin.com/in/hatim-jamali-510889212/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://www.instagram.com/hatim.h.jamali/" target="_blank" rel="noopener">Instagram</a>
-    <a href="mailto:hatimhjamali@gmail.com">Email</a>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Hatim Jamali</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://hatimhjamali.github.io/hatim-jamali-builds/">Other work: tools and systems</a>
+      <a href="https://www.linkedin.com/in/hatim-jamali-510889212/">LinkedIn</a>
+      <a href="https://www.instagram.com/hatim.h.jamali/">Instagram</a>
+      <a href="mailto:hatimhjamali@gmail.com">Email</a>
+    </nav>
   </div>
 </footer>
 <script src="script.js"></script>

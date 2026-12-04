@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Game Design Breakdowns — Hatim Jamali</title>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="style.css"/>
 <style>
 .page-hero {
@@ -11,14 +12,14 @@
   max-width: 1200px; margin: 0 auto;
 }
 .page-hero-label {
-  font-family: 'Share Tech Mono', monospace; font-size: 0.86rem;
-  color: var(--cyan); letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: var(--f-body); font-size: 0.86rem;
+  color: var(--cyan);  
   display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem;
 }
 .page-hero-label::before { content: ''; width: 24px; height: 1px; background: var(--cyan); }
 .page-hero h1 {
-  font-family: 'Rajdhani', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 700; letter-spacing: 0.05em; color: var(--white); margin-bottom: 0.8rem;
+  font-family: var(--f-display); font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--white); margin-bottom: 0.8rem;
 }
 .page-hero p { font-size: 0.95rem; color: var(--text2); max-width: 560px; line-height: 1.75; }
 
@@ -37,7 +38,7 @@
 }
 .bd-card:hover {
   border-color: var(--cyan2); transform: translateY(-4px);
-  box-shadow: 0 8px 40px rgba(0,144,212,0.18);
+  box-shadow: 0 8px 40px rgba(47,107,79,0.18);
 }
 .bd-card::before {
   content: ''; position: absolute; top: 0; right: 0;
@@ -49,13 +50,13 @@
 .bd-card:hover::before { border-color: transparent var(--cyan) transparent transparent; }
 .bd-card::after {
   content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-  height: 2px; background: linear-gradient(90deg, var(--cyan2), transparent);
+  height: 2px; background: var(--accent);
   opacity: 0; transition: opacity 0.3s;
 }
 .bd-card:hover::after { opacity: 1; }
 .bd-glow {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 50% -20%, rgba(0,200,255,0.06) 0%, transparent 65%);
+  background: radial-gradient(ellipse at 50% -20%, rgba(47,107,79,0.06) 0%, transparent 65%);
   opacity: 0; transition: opacity 0.4s; pointer-events: none;
 }
 .bd-card:hover .bd-glow { opacity: 1; }
@@ -70,12 +71,12 @@
   font-size: 1.5rem; background: var(--panel2); border: 1px solid var(--border2); flex-shrink: 0;
 }
 .bd-meta { flex: 1; }
-.bd-num { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--text3); letter-spacing: 0.15em; margin-bottom: 0.3rem; }
-.bd-title { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--white); letter-spacing: 0.04em; }
+.bd-num { font-family: var(--f-body); font-size: 0.8rem; color: var(--text3);  margin-bottom: 0.3rem; }
+.bd-title { font-family: var(--f-display); font-size: 1.2rem;  color: var(--white);  }
 .bd-genre {
   display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.3rem;
-  font-family: 'Share Tech Mono', monospace; font-size: 0.8rem;
-  color: var(--cyan2); letter-spacing: 0.1em; text-transform: uppercase;
+  font-family: var(--f-body); font-size: 0.8rem;
+  color: var(--cyan2);  
 }
 .bd-genre::before { content: ''; width: 8px; height: 1px; background: var(--cyan2); display: inline-block; }
 
@@ -83,19 +84,19 @@
 .bd-summary { font-size: 0.87rem; line-height: 1.7; color: var(--text2); }
 .bd-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .bd-tag {
-  font-family: 'Share Tech Mono', monospace; font-size: 0.8rem;
+  font-family: var(--f-body); font-size: 0.8rem;
   padding: 0.2rem 0.5rem; border: 1px solid var(--border);
-  color: var(--text3); letter-spacing: 0.07em; background: var(--bg2);
+  color: var(--text3);  background: var(--bg2);
   transition: border-color 0.2s, color 0.2s;
 }
 .bd-card:hover .bd-tag { border-color: var(--border2); color: var(--text2); }
 
 .insight-toggle {
   display: flex; align-items: center; gap: 0.5rem;
-  font-family: 'Share Tech Mono', monospace; font-size: 0.8rem;
+  font-family: var(--f-body); font-size: 0.8rem;
   color: var(--text3); cursor: pointer; padding: 0.5rem 0;
-  border: none; background: none; text-transform: uppercase;
-  letter-spacing: 0.12em; transition: color 0.2s; width: 100%;
+  border: none; background: none; 
+   transition: color 0.2s; width: 100%;
 }
 .insight-toggle:hover { color: var(--cyan); }
 .insight-toggle svg { width: 12px; height: 12px; transition: transform 0.3s; flex-shrink: 0; }
@@ -111,43 +112,43 @@
   font-size: 0.8rem; color: var(--text2); line-height: 1.6;
   padding: 0.25rem 0; display: flex; gap: 0.6rem; align-items: flex-start;
 }
-.insight-item::before { content: '▸'; color: var(--cyan); flex-shrink: 0; margin-top: 0.1rem; }
+.insight-item::before { content: ''; color: var(--cyan); flex-shrink: 0; margin-top: 0.1rem; }
 
 .bd-footer {
   padding: 1rem 1.4rem; border-top: 1px solid var(--border);
   display: flex; justify-content: space-between; align-items: center;
 }
 .bd-link {
-  font-family: 'Share Tech Mono', monospace; font-size: 0.81rem;
-  letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--f-body); font-size: 0.81rem;
+   
   color: var(--cyan); text-decoration: none;
   display: flex; align-items: center; gap: 0.5rem; transition: gap 0.2s;
 }
 .bd-link:hover { gap: 0.8rem; }
 .bd-depth { display: flex; align-items: center; gap: 3px; }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border2); }
-.dot.lit { background: var(--cyan); box-shadow: 0 0 4px var(--cyan); }
+.dot.lit { background: var(--cyan);  }
 
 /* FEATURED */
 .bd-card.featured {
   grid-column: 1 / -1; flex-direction: row;
   border-color: var(--cyan-dim);
 }
-.bd-card.featured:hover { border-color: var(--gold); box-shadow: 0 8px 40px rgba(240,192,64,0.1); }
+.bd-card.featured:hover { border-color: var(--gold); box-shadow: 0 8px 40px rgba(122,90,20,0.1); }
 .bd-card.featured::before { border-color: transparent var(--gold) transparent transparent; }
-.bd-card.featured::after { background: linear-gradient(90deg, var(--gold), transparent); }
+.bd-card.featured::after { background: var(--accent); }
 .feat-left { flex: 1; padding: 2rem; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 1rem; }
 .feat-right { flex: 1; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
 .feat-badge {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  font-family: 'Share Tech Mono', monospace; font-size: 0.8rem;
-  color: var(--gold); border: 1px solid rgba(240,192,64,0.4);
-  background: rgba(240,192,64,0.07); padding: 0.3rem 0.7rem; letter-spacing: 0.12em; width: fit-content;
+  font-family: var(--f-body); font-size: 0.8rem;
+  color: var(--gold); border: 1px solid rgba(122,90,20,0.4);
+  background: rgba(122,90,20,0.07); padding: 0.3rem 0.7rem;  width: fit-content;
 }
-.feat-badge::before { content: '★ '; }
+.feat-badge::before { content: ' '; }
 .loop-chain {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
-  font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; color: var(--text3);
+  font-family: var(--f-body); font-size: 0.8rem; color: var(--text3);
 }
 .loop-step { padding: 0.3rem 0.6rem; border: 1px solid var(--border); background: var(--panel2); color: var(--text2); }
 .loop-arrow { color: var(--cyan); }
@@ -165,23 +166,23 @@
 </style>
 </head>
 <body>
-<div class="crt-overlay"></div>
 
-<nav>
-  <a class="nav-logo" href="index.html">H<span>H</span>J</a>
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="breakdowns.html">Breakdowns</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="art.html">3D Art</a></li>
-    <li><a href="index.html#experience">Experience</a></li>
-  </ul>
-  <div class="nav-status">Open To Work</div>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Hatim Jamali</a>
+    <ul>
+      <li><a href="projects.html">Work</a></li>
+      <li><a href="breakdowns.html">Breakdowns</a></li>
+      <li><a href="art.html">3D art</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
 <div class="page-hero">
-  <div class="page-hero-label">Analysis Work</div>
-  <h1>GAME DESIGN BREAKDOWNS</h1>
+  <h1>Game design breakdowns</h1>
   <p>In-depth analyses of how top mobile games design their monetisation systems, player psychology hooks, and retention loops — with my own original GDD included.</p>
 </div>
 
@@ -192,14 +193,12 @@
 
     <!-- Whiteout Survival -->
     <div class="bd-card reveal">
-      <div class="bd-glow"></div>
       <div class="bd-header">
         <div class="bd-meta">
-          <div class="bd-num">BREAKDOWN · 001</div>
+          <div class="bd-num">Breakdown 1</div>
           <div class="bd-title">Whiteout Survival</div>
           <div class="bd-genre">Midcore Strategy · Mobile</div>
         </div>
-        <div class="bd-icon">🏔️</div>
       </div>
       <div class="bd-body">
         <p class="bd-summary">An analysis of how Whiteout Survival uses premium currency conditioning and builder limitations to convert free players into paying ones — without ever explicitly forcing a purchase.</p>
@@ -212,7 +211,7 @@
         </div>
         <button class="insight-toggle" onclick="toggleInsight(this)">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>
-          KEY INSIGHTS
+          Key insights
         </button>
         <div class="insight-panel">
           <div class="insight-item">Early game floods players with Gems at low cost — conditioning spending as normal before costs scale up dramatically.</div>
@@ -221,21 +220,19 @@
         </div>
       </div>
       <div class="bd-footer">
-        <a href="breakdown-whiteout.html" class="bd-link">READ FULL BREAKDOWN →</a>
-        <div class="bd-depth"><span style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--text3);margin-right:4px">DEPTH</span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot"></span></div>
+        <a href="breakdown-whiteout.html" class="bd-link">Read the full breakdown </a>
+        <div class="bd-depth"><span style="font-family:var(--f-body);font-size:0.8rem;color:var(--text3);margin-right:4px">Depth</span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot"></span></div>
       </div>
     </div>
 
     <!-- Clash of Clans -->
     <div class="bd-card reveal">
-      <div class="bd-glow"></div>
       <div class="bd-header">
         <div class="bd-meta">
-          <div class="bd-num">BREAKDOWN · 002</div>
+          <div class="bd-num">Breakdown 2</div>
           <div class="bd-title">Clash of Clans</div>
           <div class="bd-genre">Midcore Strategy · Mobile</div>
         </div>
-        <div class="bd-icon">⚔️</div>
       </div>
       <div class="bd-body">
         <p class="bd-summary">A deep dive into Supercell's Gold Pass and hero-centred progression — exploring how emotional attachment to persistent characters drives cosmetic spending without breaking competitive fairness.</p>
@@ -248,7 +245,7 @@
         </div>
         <button class="insight-toggle" onclick="toggleInsight(this)">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>
-          KEY INSIGHTS
+          Key insights
         </button>
         <div class="insight-panel">
           <div class="insight-item">Heroes act as emotional anchors — months of investment makes monetising hero skins feel natural, not forced.</div>
@@ -257,21 +254,19 @@
         </div>
       </div>
       <div class="bd-footer">
-        <a href="breakdown-coc.html" class="bd-link">READ FULL BREAKDOWN →</a>
-        <div class="bd-depth"><span style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--text3);margin-right:4px">DEPTH</span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span></div>
+        <a href="breakdown-coc.html" class="bd-link">Read the full breakdown </a>
+        <div class="bd-depth"><span style="font-family:var(--f-body);font-size:0.8rem;color:var(--text3);margin-right:4px">Depth</span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span></div>
       </div>
     </div>
 
     <!-- CoD Mobile -->
     <div class="bd-card reveal">
-      <div class="bd-glow"></div>
       <div class="bd-header">
         <div class="bd-meta">
-          <div class="bd-num">BREAKDOWN · 003</div>
+          <div class="bd-num">Breakdown 3</div>
           <div class="bd-title">Call of Duty: Mobile</div>
           <div class="bd-genre">Competitive Shooter · Mobile</div>
         </div>
-        <div class="bd-icon">🎯</div>
       </div>
       <div class="bd-body">
         <p class="bd-summary">How CoD: Mobile transplanted a decade-old console franchise to mobile through cosmetic-first monetisation, short session design, and identity-driven spending.</p>
@@ -284,7 +279,7 @@
         </div>
         <button class="insight-toggle" onclick="toggleInsight(this)">
           <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>
-          KEY INSIGHTS
+          Key insights
         </button>
         <div class="insight-panel">
           <div class="insight-item">5v5 short-match format increases cosmetic exposure frequency — more matches per session = more visibility for purchased items.</div>
@@ -293,40 +288,39 @@
         </div>
       </div>
       <div class="bd-footer">
-        <a href="breakdown-cod.html" class="bd-link">READ FULL BREAKDOWN →</a>
-        <div class="bd-depth"><span style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--text3);margin-right:4px">DEPTH</span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot"></span><span class="dot"></span></div>
+        <a href="breakdown-cod.html" class="bd-link">Read the full breakdown </a>
+        <div class="bd-depth"><span style="font-family:var(--f-body);font-size:0.8rem;color:var(--text3);margin-right:4px">Depth</span><span class="dot lit"></span><span class="dot lit"></span><span class="dot lit"></span><span class="dot"></span><span class="dot"></span></div>
       </div>
     </div>
 
     <!-- Silk Empire GDD - FEATURED -->
     <div class="bd-card featured reveal">
-      <div class="bd-glow"></div>
       <div class="feat-left">
-        <div class="feat-badge">ORIGINAL DESIGN DOCUMENT</div>
+        <div class="feat-badge">My own design document</div>
         <div class="bd-num">GDD · 004</div>
-        <div class="bd-title" style="font-size:1.7rem; font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--white); letter-spacing:0.04em;">Silk Empire</div>
+        <div class="bd-title" style="font-size:1.7rem; font-family:var(--f-display);  color:var(--white); ">Silk Empire</div>
         <div class="bd-genre" style="color:var(--gold)">Idle Economic Sim · Mobile · India Market</div>
         <p class="bd-summary" style="color:var(--text); font-size:0.92rem;">An original GDD for a mobile-first idle economic simulation built for India's Tier-2 and Tier-3 gaming market — designed around real data from the Lumikai State of India Gaming Report. Geographic expansion replaces purely numerical progression.</p>
-        <a href="breakdown-silk.html" class="bd-link" style="color:var(--gold); margin-top:auto">VIEW FULL GDD →</a>
+        <a href="breakdown-silk.html" class="bd-link" style="color:var(--gold); margin-top:auto">Read the design document </a>
       </div>
       <div class="feat-right">
-        <div style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--text3);letter-spacing:0.12em;margin-bottom:0.5rem">CORE LOOP</div>
+        <div style="font-family:var(--f-body);font-size:0.8rem;color:var(--text3);margin-bottom:0.5rem">Core loop</div>
         <div class="loop-chain">
-          <span class="loop-step">Produce Silk</span><span class="loop-arrow">▶</span>
-          <span class="loop-step">Convert</span><span class="loop-arrow">▶</span>
-          <span class="loop-step">Sell</span><span class="loop-arrow">▶</span>
-          <span class="loop-step">Earn Profit</span><span class="loop-arrow">▶</span>
-          <span class="loop-step">Expand Cities</span><span class="loop-arrow">▶</span>
+          <span class="loop-step">Produce Silk</span><span class="loop-arrow"></span>
+          <span class="loop-step">Convert</span><span class="loop-arrow"></span>
+          <span class="loop-step">Sell</span><span class="loop-arrow"></span>
+          <span class="loop-step">Earn Profit</span><span class="loop-arrow"></span>
+          <span class="loop-step">Expand Cities</span><span class="loop-arrow"></span>
           <span class="loop-step">Unlock New Types</span>
         </div>
-        <div style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:var(--text3);letter-spacing:0.12em;margin:1rem 0 0.5rem">DESIGN PILLARS</div>
+        <div style="font-family:var(--f-body);font-size:0.8rem;color:var(--text3);margin:1rem 0 0.5rem">Design pillars</div>
         <div class="pillar-grid">
-          <div class="pillar">📊 Market Research–Driven</div>
-          <div class="pillar">🚫 Non-Pay-to-Win</div>
-          <div class="pillar">🗺️ Geographic Progression</div>
+          <div class="pillar"> Market Research–Driven</div>
+          <div class="pillar"> Non-Pay-to-Win</div>
+          <div class="pillar"> Geographic Progression</div>
           <div class="pillar">🇮🇳 Cultural Relevance</div>
-          <div class="pillar">📱 Low-End Device Support</div>
-          <div class="pillar">📦 DLC Expansion Model</div>
+          <div class="pillar"> Low-End Device Support</div>
+          <div class="pillar"> DLC Expansion Model</div>
         </div>
       </div>
     </div>
@@ -334,13 +328,15 @@
   </div>
 </section>
 
-<footer>
-  <div class="footer-left">©2026 HATIM JAMALI · GAME DESIGNER</div>
-  <div class="footer-links">
-    <a href="https://hatimhjamali.github.io/hatim-jamali-builds/">Other work: tools &amp; systems ↗</a>
-    <a href="https://www.linkedin.com/in/hatim-jamali-510889212/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://www.instagram.com/hatim.h.jamali/" target="_blank" rel="noopener">Instagram</a>
-    <a href="mailto:hatimhjamali@gmail.com">Email</a>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Hatim Jamali</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://hatimhjamali.github.io/hatim-jamali-builds/">Other work: tools and systems</a>
+      <a href="https://www.linkedin.com/in/hatim-jamali-510889212/">LinkedIn</a>
+      <a href="https://www.instagram.com/hatim.h.jamali/">Instagram</a>
+      <a href="mailto:hatimhjamali@gmail.com">Email</a>
+    </nav>
   </div>
 </footer>
 

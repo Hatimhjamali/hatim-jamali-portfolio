@@ -2,6 +2,9 @@
 //  HATIM JAMALI PORTFOLIO — SHARED JS
 // ═══════════════════════════════════
 
+// Reveal is only applied when this script runs, so the page reads fine without it.
+document.documentElement.classList.add('js')
+
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {
@@ -16,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Set active nav link
   const path = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('nav a').forEach(a => {
+  document.querySelectorAll('nav.top a').forEach(a => {
     const href = a.getAttribute('href');
     if (href === path || (path === '' && href === 'index.html')) {
       a.classList.add('active');
